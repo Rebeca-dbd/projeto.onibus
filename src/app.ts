@@ -1,7 +1,7 @@
 import express, {Request, Response } from "express";
+import {authRoutes} from "./routes/Auth.routes";
 
 const app = express();
-
 app.use(express.json());
 
 app.get("/task", (request: Request, response: Response) => {
@@ -10,4 +10,7 @@ app.get("/task", (request: Request, response: Response) => {
     });
 });
 
+app.use(authRoutes);
+
 export default app;
+

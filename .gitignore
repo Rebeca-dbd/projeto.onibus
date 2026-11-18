@@ -1,2 +1,12 @@
 node_modules
 .env
+
+/generated
+dist
+uploads
+yarn.lock
+
+
+DEPLOY.md
+README.md
+

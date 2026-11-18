@@ -7,34 +7,28 @@ datasource db {
   provider = "postgresql"
 }
 
-enum Role {
-  USER
-  STUDENT
-  DRIVER
-  ADMIN
-}
-
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(USER)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
 
-  tasks        Task[]
-  student      Student?
-  driver       Driver?
+  roleId    Int?
+  role      Role?    @relation(fields: [roleId], references: [id])
+
+  tasks      Task[]
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  student Student?
+  driver Driver?
   adminProfile AdminProfile?
-
-  @@map("users")
+  isActive Boolean @default(true)
 }
 
 model Student {
-  id        String  @id @default(uuid())
-  userId    String  @unique
+ id      Int   @id @default(autoincrement())   // era uuid() com Int
+userId  Int   @unique                         // era String
   user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   matricula String  @unique
   curso     String?
@@ -43,9 +37,8 @@ model Student {
 }
 
 model Driver {
-  id           String  @id @default(uuid())
-  userId       String  @unique
-  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           Int  @id @default(autoincrement())
+  userId       Int  @unique
   cnh          String  @unique
   licensePlate String?
 
@@ -54,7 +47,7 @@ model Driver {
 
 model AdminProfile {
   id     String  @id @default(uuid())
-  userId String  @unique
+  userId Int @unique
   user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   cargo  String?
 
@@ -68,4 +61,27 @@ model Task {
   user   User   @relation(fields: [userId], references: [id])
 
   @@map("tasks")
+}
+
+model Role {
+  id          Int              @id @default(autoincrement())
+  name        String           @unique
+  description String?
+  permissions RolePermission[]
+  users       User[]
+}
+
+model Permission {
+  id    Int              @id @default(autoincrement())
+  name  String           @unique
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       Int
+  permissionId Int
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
 }
