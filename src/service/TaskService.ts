@@ -1,4 +1,5 @@
 import { prisma } from "../prisma";
+import { createTaskSchema, updateTaskSchema } from "../schema/task.schema";
 
 interface CreateTaskBody {
   titulo: string;
@@ -39,7 +40,7 @@ export class TaskService {
     });
 
     if (!task) {
-      throw new Error("Task não encontrada");
+      throw { status: 404, message: "Task não encontrada" };
     }
 
     return task;

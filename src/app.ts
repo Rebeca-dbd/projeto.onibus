@@ -1,13 +1,33 @@
-import express, {Request, Response } from "express";
+import express, { NextFunction, Request, Response } from "express";
+import { ZodError } from "zod";
+import authRoutes from "./routes/auth.routes";
+import taskRoutes from "./routes/task.routes";
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/task", (request: Request, response: Response) => {
-    return response.status(200).json({
-        tasks:[{ id: 1, name: "Fazer trabalho", done: false}]
+app.use(authRoutes);
+app.use("/tasks", taskRoutes);
+
+// Express 5 envia para cá os erros lançados nos controllers (inclusive async)
+app.use((erro: any, req: Request, res: Response, next: NextFunction) => {
+  if (erro instanceof ZodError) {
+    return res.status(400).json({
+      erro: "Dados inválidos",
+      detalhes: erro.issues.map((i) => ({
+        campo: i.path.join("."),
+        mensagem: i.message,
+      })),
     });
+  }
+
+  if (erro?.status) {
+    return res.status(erro.status).json({ erro: erro.message });
+  }
+
+  console.error(erro);
+  return res.status(500).json({ erro: "Erro interno do servidor" });
 });
 
 export default app;
