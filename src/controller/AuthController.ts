@@ -6,7 +6,7 @@ const authService = new AuthService();
 
 export class AuthController {
   async login(req: Request, res: Response) {
-    // Valida o body (ZodError vira 400 no handler de erros do app.ts)
+    
     const { email, senha } = loginSchema.parse(req.body ?? {});
 
     const resultado = await authService.login(email, senha);

@@ -2,6 +2,8 @@ import express, { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import authRoutes from "./routes/auth.routes";
 import taskRoutes from "./routes/task.routes";
+import profileRoutes from "./routes/profile.routes";
+
 
 const app = express();
 
@@ -9,8 +11,8 @@ app.use(express.json());
 
 app.use(authRoutes);
 app.use("/tasks", taskRoutes);
+app.use(profileRoutes);
 
-// Express 5 envia para cá os erros lançados nos controllers (inclusive async)
 app.use((erro: any, req: Request, res: Response, next: NextFunction) => {
   if (erro instanceof ZodError) {
     return res.status(400).json({
@@ -31,3 +33,6 @@ app.use((erro: any, req: Request, res: Response, next: NextFunction) => {
 });
 
 export default app;
+
+import scheduleRoutes from "./routes/Scheduleroutes";
+app.use(scheduleRoutes);

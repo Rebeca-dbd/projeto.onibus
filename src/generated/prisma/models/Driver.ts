@@ -175,6 +175,7 @@ export type DriverWhereInput = {
   cnh?: Prisma.StringFilter<"Driver"> | string
   licensePlate?: Prisma.StringNullableFilter<"Driver"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  schedules?: Prisma.ScheduleListRelationFilter
 }
 
 export type DriverOrderByWithRelationInput = {
@@ -183,6 +184,7 @@ export type DriverOrderByWithRelationInput = {
   cnh?: Prisma.SortOrder
   licensePlate?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  schedules?: Prisma.ScheduleOrderByRelationAggregateInput
 }
 
 export type DriverWhereUniqueInput = Prisma.AtLeast<{
@@ -194,6 +196,7 @@ export type DriverWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.DriverWhereInput | Prisma.DriverWhereInput[]
   licensePlate?: Prisma.StringNullableFilter<"Driver"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  schedules?: Prisma.ScheduleListRelationFilter
 }, "id" | "userId" | "cnh">
 
 export type DriverOrderByWithAggregationInput = {
@@ -221,6 +224,7 @@ export type DriverCreateInput = {
   cnh: string
   licensePlate?: string | null
   user: Prisma.UserCreateNestedOneWithoutDriverInput
+  schedules?: Prisma.ScheduleCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateInput = {
@@ -228,6 +232,7 @@ export type DriverUncheckedCreateInput = {
   userId: string
   cnh: string
   licensePlate?: string | null
+  schedules?: Prisma.ScheduleUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUpdateInput = {
@@ -235,6 +240,7 @@ export type DriverUpdateInput = {
   cnh?: Prisma.StringFieldUpdateOperationsInput | string
   licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
+  schedules?: Prisma.ScheduleUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateInput = {
@@ -242,6 +248,7 @@ export type DriverUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   cnh?: Prisma.StringFieldUpdateOperationsInput | string
   licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedules?: Prisma.ScheduleUncheckedUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverCreateManyInput = {
@@ -290,6 +297,11 @@ export type DriverMinOrderByAggregateInput = {
   licensePlate?: Prisma.SortOrder
 }
 
+export type DriverScalarRelationFilter = {
+  is?: Prisma.DriverWhereInput
+  isNot?: Prisma.DriverWhereInput
+}
+
 export type DriverCreateNestedOneWithoutUserInput = {
   create?: Prisma.XOR<Prisma.DriverCreateWithoutUserInput, Prisma.DriverUncheckedCreateWithoutUserInput>
   connectOrCreate?: Prisma.DriverCreateOrConnectWithoutUserInput
@@ -322,16 +334,32 @@ export type DriverUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutUserInput, Prisma.DriverUpdateWithoutUserInput>, Prisma.DriverUncheckedUpdateWithoutUserInput>
 }
 
+export type DriverCreateNestedOneWithoutSchedulesInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutSchedulesInput, Prisma.DriverUncheckedCreateWithoutSchedulesInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutSchedulesInput
+  connect?: Prisma.DriverWhereUniqueInput
+}
+
+export type DriverUpdateOneRequiredWithoutSchedulesNestedInput = {
+  create?: Prisma.XOR<Prisma.DriverCreateWithoutSchedulesInput, Prisma.DriverUncheckedCreateWithoutSchedulesInput>
+  connectOrCreate?: Prisma.DriverCreateOrConnectWithoutSchedulesInput
+  upsert?: Prisma.DriverUpsertWithoutSchedulesInput
+  connect?: Prisma.DriverWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DriverUpdateToOneWithWhereWithoutSchedulesInput, Prisma.DriverUpdateWithoutSchedulesInput>, Prisma.DriverUncheckedUpdateWithoutSchedulesInput>
+}
+
 export type DriverCreateWithoutUserInput = {
   id?: string
   cnh: string
   licensePlate?: string | null
+  schedules?: Prisma.ScheduleCreateNestedManyWithoutDriverInput
 }
 
 export type DriverUncheckedCreateWithoutUserInput = {
   id?: string
   cnh: string
   licensePlate?: string | null
+  schedules?: Prisma.ScheduleUncheckedCreateNestedManyWithoutDriverInput
 }
 
 export type DriverCreateOrConnectWithoutUserInput = {
@@ -354,14 +382,89 @@ export type DriverUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cnh?: Prisma.StringFieldUpdateOperationsInput | string
   licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedules?: Prisma.ScheduleUpdateManyWithoutDriverNestedInput
 }
 
 export type DriverUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   cnh?: Prisma.StringFieldUpdateOperationsInput | string
   licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  schedules?: Prisma.ScheduleUncheckedUpdateManyWithoutDriverNestedInput
 }
 
+export type DriverCreateWithoutSchedulesInput = {
+  id?: string
+  cnh: string
+  licensePlate?: string | null
+  user: Prisma.UserCreateNestedOneWithoutDriverInput
+}
+
+export type DriverUncheckedCreateWithoutSchedulesInput = {
+  id?: string
+  userId: string
+  cnh: string
+  licensePlate?: string | null
+}
+
+export type DriverCreateOrConnectWithoutSchedulesInput = {
+  where: Prisma.DriverWhereUniqueInput
+  create: Prisma.XOR<Prisma.DriverCreateWithoutSchedulesInput, Prisma.DriverUncheckedCreateWithoutSchedulesInput>
+}
+
+export type DriverUpsertWithoutSchedulesInput = {
+  update: Prisma.XOR<Prisma.DriverUpdateWithoutSchedulesInput, Prisma.DriverUncheckedUpdateWithoutSchedulesInput>
+  create: Prisma.XOR<Prisma.DriverCreateWithoutSchedulesInput, Prisma.DriverUncheckedCreateWithoutSchedulesInput>
+  where?: Prisma.DriverWhereInput
+}
+
+export type DriverUpdateToOneWithWhereWithoutSchedulesInput = {
+  where?: Prisma.DriverWhereInput
+  data: Prisma.XOR<Prisma.DriverUpdateWithoutSchedulesInput, Prisma.DriverUncheckedUpdateWithoutSchedulesInput>
+}
+
+export type DriverUpdateWithoutSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cnh?: Prisma.StringFieldUpdateOperationsInput | string
+  licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutDriverNestedInput
+}
+
+export type DriverUncheckedUpdateWithoutSchedulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  cnh?: Prisma.StringFieldUpdateOperationsInput | string
+  licensePlate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+
+/**
+ * Count Type DriverCountOutputType
+ */
+
+export type DriverCountOutputType = {
+  schedules: number
+}
+
+export type DriverCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  schedules?: boolean | DriverCountOutputTypeCountSchedulesArgs
+}
+
+/**
+ * DriverCountOutputType without action
+ */
+export type DriverCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DriverCountOutputType
+   */
+  select?: Prisma.DriverCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * DriverCountOutputType without action
+ */
+export type DriverCountOutputTypeCountSchedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduleWhereInput
+}
 
 
 export type DriverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -370,6 +473,8 @@ export type DriverSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   cnh?: boolean
   licensePlate?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  schedules?: boolean | Prisma.Driver$schedulesArgs<ExtArgs>
+  _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["driver"]>
 
 export type DriverSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -398,6 +503,8 @@ export type DriverSelectScalar = {
 export type DriverOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "cnh" | "licensePlate", ExtArgs["result"]["driver"]>
 export type DriverInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  schedules?: boolean | Prisma.Driver$schedulesArgs<ExtArgs>
+  _count?: boolean | Prisma.DriverCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DriverIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -410,6 +517,7 @@ export type $DriverPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name: "Driver"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    schedules: Prisma.$SchedulePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -811,6 +919,7 @@ readonly fields: DriverFieldRefs;
 export interface Prisma__DriverClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  schedules<T extends Prisma.Driver$schedulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Driver$schedulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SchedulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1242,6 +1351,30 @@ export type DriverDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Drivers to delete.
    */
   limit?: number
+}
+
+/**
+ * Driver.schedules
+ */
+export type Driver$schedulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Schedule
+   */
+  select?: Prisma.ScheduleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Schedule
+   */
+  omit?: Prisma.ScheduleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduleInclude<ExtArgs> | null
+  where?: Prisma.ScheduleWhereInput
+  orderBy?: Prisma.ScheduleOrderByWithRelationInput | Prisma.ScheduleOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduleScalarFieldEnum | Prisma.ScheduleScalarFieldEnum[]
 }
 
 /**

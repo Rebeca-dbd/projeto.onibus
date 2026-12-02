@@ -27,6 +27,7 @@ model User{
   driver       Driver?
   adminProfile AdminProfile?
 
+
   @@map("users")
 }
 

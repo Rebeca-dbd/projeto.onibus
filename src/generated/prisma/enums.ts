@@ -17,3 +17,16 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const DiaSemana = {
+  DOMINGO: 'DOMINGO',
+  SEGUNDA: 'SEGUNDA',
+  TERCA: 'TERCA',
+  QUARTA: 'QUARTA',
+  QUINTA: 'QUINTA',
+  SEXTA: 'SEXTA',
+  SABADO: 'SABADO'
+} as const
+
+export type DiaSemana = (typeof DiaSemana)[keyof typeof DiaSemana]

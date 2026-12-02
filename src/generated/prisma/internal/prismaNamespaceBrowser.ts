@@ -55,7 +55,12 @@ export const ModelName = {
   Student: 'Student',
   Driver: 'Driver',
   AdminProfile: 'AdminProfile',
-  Task: 'Task'
+  Task: 'Task',
+  Bus: 'Bus',
+  Route: 'Route',
+  Schedule: 'Schedule',
+  Enrollment: 'Enrollment',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,7 +87,9 @@ export const UserScalarFieldEnum = {
   role: 'role',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  endereco: 'endereco',
+  fotoURL: 'fotoURL'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -124,6 +131,60 @@ export const TaskScalarFieldEnum = {
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const BusScalarFieldEnum = {
+  id: 'id',
+  placa: 'placa',
+  modelo: 'modelo',
+  capacidade: 'capacidade'
+} as const
+
+export type BusScalarFieldEnum = (typeof BusScalarFieldEnum)[keyof typeof BusScalarFieldEnum]
+
+
+export const RouteScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  origem: 'origem',
+  destino: 'destino'
+} as const
+
+export type RouteScalarFieldEnum = (typeof RouteScalarFieldEnum)[keyof typeof RouteScalarFieldEnum]
+
+
+export const ScheduleScalarFieldEnum = {
+  id: 'id',
+  routeId: 'routeId',
+  busId: 'busId',
+  driverId: 'driverId',
+  dias: 'dias',
+  horaSaida: 'horaSaida',
+  horaChegada: 'horaChegada'
+} as const
+
+export type ScheduleScalarFieldEnum = (typeof ScheduleScalarFieldEnum)[keyof typeof ScheduleScalarFieldEnum]
+
+
+export const EnrollmentScalarFieldEnum = {
+  userId: 'userId',
+  scheduleId: 'scheduleId'
+} as const
+
+export type EnrollmentScalarFieldEnum = (typeof EnrollmentScalarFieldEnum)[keyof typeof EnrollmentScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  routeId: 'routeId',
+  titulo: 'titulo',
+  mensagem: 'mensagem',
+  lida: 'lida',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

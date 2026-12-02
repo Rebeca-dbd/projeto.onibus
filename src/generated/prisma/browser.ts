@@ -42,3 +42,28 @@ export type AdminProfile = Prisma.AdminProfileModel
  * 
  */
 export type Task = Prisma.TaskModel
+/**
+ * Model Bus
+ * 
+ */
+export type Bus = Prisma.BusModel
+/**
+ * Model Route
+ * 
+ */
+export type Route = Prisma.RouteModel
+/**
+ * Model Schedule
+ * 
+ */
+export type Schedule = Prisma.ScheduleModel
+/**
+ * Model Enrollment
+ * 
+ */
+export type Enrollment = Prisma.EnrollmentModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel

@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -15,19 +16,24 @@ enum Role {
 }
 
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(USER)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(USER)
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 
-  tasks        Task[]
-  student      Student?
-  driver       Driver?
-  adminProfile AdminProfile?
+  tasks         Task[]
+  student       Student?
+  driver        Driver?
+  adminProfile  AdminProfile?
+  enrollments   Enrollment[]
+  notifications Notification[]
+
+  endereco      String?
+  fotoURL       String?
 
   @@map("users")
 }
@@ -43,11 +49,12 @@ model Student {
 }
 
 model Driver {
-  id           String  @id @default(uuid())
-  userId       String  @unique
-  user         User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  cnh          String  @unique
+  id           String     @id @default(uuid())
+  userId       String     @unique
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cnh          String     @unique
   licensePlate String?
+  schedules    Schedule[]
 
   @@map("drivers")
 }
@@ -68,4 +75,75 @@ model Task {
   user   User   @relation(fields: [userId], references: [id])
 
   @@map("tasks")
+}
+
+enum DiaSemana {
+  DOMINGO
+  SEGUNDA
+  TERCA
+  QUARTA
+  QUINTA
+  SEXTA
+  SABADO
+}
+
+model Bus {
+  id         Int        @id @default(autoincrement())
+  placa      String     @unique
+  modelo     String?
+  capacidade Int?
+  schedules  Schedule[]
+
+  @@map("buses")
+}
+
+model Route {
+  id            Int             @id @default(autoincrement())
+  nome          String
+  origem        String
+  destino       String
+  schedules     Schedule[]
+  notifications Notification[]
+
+  @@map("routes")
+}
+
+model Schedule {
+  id          Int          @id @default(autoincrement())
+  routeId     Int
+  route       Route        @relation(fields: [routeId], references: [id])
+  busId       Int
+  bus         Bus          @relation(fields: [busId], references: [id])
+  driverId    String
+  driver      Driver       @relation(fields: [driverId], references: [id])
+  dias        DiaSemana[]
+  horaSaida   String
+  horaChegada String
+  enrollments Enrollment[]
+
+  @@map("schedules")
+}
+
+model Enrollment {
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scheduleId Int
+  schedule   Schedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, scheduleId])
+  @@map("enrollments")
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routeId   Int?
+  route     Route?   @relation(fields: [routeId], references: [id])
+  titulo    String
+  mensagem  String
+  lida      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("notifications")
 }
