@@ -34,5 +34,5 @@ app.use((erro: any, req: Request, res: Response, next: NextFunction) => {
 
 export default app;
 
-import scheduleRoutes from "./routes/Scheduleroutes";
+import scheduleRoutes from "./routes/schedule.routes";
 app.use(scheduleRoutes);

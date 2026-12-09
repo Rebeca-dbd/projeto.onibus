@@ -3,19 +3,40 @@ import { ScheduleService } from "../service/ScheduleService";
 
 const service = new ScheduleService();
 
-const handle =
-  (fn: (req: Request) => Promise<any>, ok = 200) =>
-  async (req: Request, res: Response) => {
+export class ScheduleController {
+  async list(req: Request, res: Response) {
     try {
-      res.status(ok).json(await fn(req));
-    } catch (err: any) {
-      res.status(err.status || 500).json({ message: err.message || "Erro interno" });
+      const resultado = await service.list(req.query.dia as string);
+      return res.status(200).json(resultado);
+    } catch (erro: any) {
+      return res.status(erro.status || 500).json({ erro: erro.message });
     }
-  };
+  }
 
-export const ScheduleController = {
-  list: handle(async (req) => service.list(req.query.dia as string)),
-  create: handle(async (req) => service.create(req.body), 201),
-  createRoute: handle(async (req) => service.createRoute(req.body), 201),
-  createBus: handle(async (req) => service.createBus(req.body), 201),
-};
+  async create(req: Request, res: Response) {
+    try {
+      const resultado = await service.create(req.body);
+      return res.status(201).json(resultado);
+    } catch (erro: any) {
+      return res.status(erro.status || 500).json({ erro: erro.message });
+    }
+  }
+
+  async createRoute(req: Request, res: Response) {
+    try {
+      const resultado = await service.createRoute(req.body);
+      return res.status(201).json(resultado);
+    } catch (erro: any) {
+      return res.status(erro.status || 500).json({ erro: erro.message });
+    }
+  }
+
+  async createBus(req: Request, res: Response) {
+    try {
+      const resultado = await service.createBus(req.body);
+      return res.status(201).json(resultado);
+    } catch (erro: any) {
+      return res.status(erro.status || 500).json({ erro: erro.message });
+    }
+  }
+}
