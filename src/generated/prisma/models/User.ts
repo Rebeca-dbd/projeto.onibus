@@ -225,6 +225,7 @@ export type UserWhereInput = {
   tasks?: Prisma.TaskListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  paginas?: Prisma.PaginaListRelationFilter
   adminProfile?: Prisma.XOR<Prisma.AdminProfileNullableScalarRelationFilter, Prisma.AdminProfileWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
@@ -244,6 +245,7 @@ export type UserOrderByWithRelationInput = {
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   student?: Prisma.StudentOrderByWithRelationInput
   driver?: Prisma.DriverOrderByWithRelationInput
+  paginas?: Prisma.PaginaOrderByRelationAggregateInput
   adminProfile?: Prisma.AdminProfileOrderByWithRelationInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
@@ -266,6 +268,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   tasks?: Prisma.TaskListRelationFilter
   student?: Prisma.XOR<Prisma.StudentNullableScalarRelationFilter, Prisma.StudentWhereInput> | null
   driver?: Prisma.XOR<Prisma.DriverNullableScalarRelationFilter, Prisma.DriverWhereInput> | null
+  paginas?: Prisma.PaginaListRelationFilter
   adminProfile?: Prisma.XOR<Prisma.AdminProfileNullableScalarRelationFilter, Prisma.AdminProfileWhereInput> | null
   enrollments?: Prisma.EnrollmentListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
@@ -317,6 +320,7 @@ export type UserCreateInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -336,6 +340,7 @@ export type UserUncheckedCreateInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -355,6 +360,7 @@ export type UserUpdateInput = {
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -374,6 +380,7 @@ export type UserUncheckedUpdateInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -566,6 +573,20 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type UserCreateNestedOneWithoutPaginasInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaginasInput, Prisma.UserUncheckedCreateWithoutPaginasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaginasInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPaginasNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPaginasInput, Prisma.UserUncheckedCreateWithoutPaginasInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPaginasInput
+  upsert?: Prisma.UserUpsertWithoutPaginasInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPaginasInput, Prisma.UserUpdateWithoutPaginasInput>, Prisma.UserUncheckedUpdateWithoutPaginasInput>
+}
+
 export type UserCreateWithoutStudentInput = {
   id?: string
   name: string
@@ -579,6 +600,7 @@ export type UserCreateWithoutStudentInput = {
   fotoURL?: string | null
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -597,6 +619,7 @@ export type UserUncheckedCreateWithoutStudentInput = {
   fotoURL?: string | null
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -631,6 +654,7 @@ export type UserUpdateWithoutStudentInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -649,6 +673,7 @@ export type UserUncheckedUpdateWithoutStudentInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -667,6 +692,7 @@ export type UserCreateWithoutDriverInput = {
   fotoURL?: string | null
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -685,6 +711,7 @@ export type UserUncheckedCreateWithoutDriverInput = {
   fotoURL?: string | null
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -719,6 +746,7 @@ export type UserUpdateWithoutDriverInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -737,6 +765,7 @@ export type UserUncheckedUpdateWithoutDriverInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -756,6 +785,7 @@ export type UserCreateWithoutAdminProfileInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
@@ -774,6 +804,7 @@ export type UserUncheckedCreateWithoutAdminProfileInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -808,6 +839,7 @@ export type UserUpdateWithoutAdminProfileInput = {
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
@@ -826,6 +858,7 @@ export type UserUncheckedUpdateWithoutAdminProfileInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -843,6 +876,7 @@ export type UserCreateWithoutTasksInput = {
   fotoURL?: string | null
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -861,6 +895,7 @@ export type UserUncheckedCreateWithoutTasksInput = {
   fotoURL?: string | null
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -895,6 +930,7 @@ export type UserUpdateWithoutTasksInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -913,6 +949,7 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -932,6 +969,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
 }
@@ -950,6 +988,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
 }
@@ -984,6 +1023,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
 }
@@ -1002,6 +1042,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -1020,6 +1061,7 @@ export type UserCreateWithoutNotificationsInput = {
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   student?: Prisma.StudentCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
 }
@@ -1038,6 +1080,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
   driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  paginas?: Prisma.PaginaUncheckedCreateNestedManyWithoutAutorInput
   adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
 }
@@ -1072,6 +1115,7 @@ export type UserUpdateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
 }
@@ -1090,8 +1134,101 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
   driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  paginas?: Prisma.PaginaUncheckedUpdateManyWithoutAutorNestedInput
   adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPaginasInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  endereco?: string | null
+  fotoURL?: string | null
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  student?: Prisma.StudentCreateNestedOneWithoutUserInput
+  driver?: Prisma.DriverCreateNestedOneWithoutUserInput
+  adminProfile?: Prisma.AdminProfileCreateNestedOneWithoutUserInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPaginasInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  endereco?: string | null
+  fotoURL?: string | null
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  student?: Prisma.StudentUncheckedCreateNestedOneWithoutUserInput
+  driver?: Prisma.DriverUncheckedCreateNestedOneWithoutUserInput
+  adminProfile?: Prisma.AdminProfileUncheckedCreateNestedOneWithoutUserInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPaginasInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaginasInput, Prisma.UserUncheckedCreateWithoutPaginasInput>
+}
+
+export type UserUpsertWithoutPaginasInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPaginasInput, Prisma.UserUncheckedUpdateWithoutPaginasInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPaginasInput, Prisma.UserUncheckedCreateWithoutPaginasInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPaginasInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPaginasInput, Prisma.UserUncheckedUpdateWithoutPaginasInput>
+}
+
+export type UserUpdateWithoutPaginasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  student?: Prisma.StudentUpdateOneWithoutUserNestedInput
+  driver?: Prisma.DriverUpdateOneWithoutUserNestedInput
+  adminProfile?: Prisma.AdminProfileUpdateOneWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPaginasInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endereco?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fotoURL?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  student?: Prisma.StudentUncheckedUpdateOneWithoutUserNestedInput
+  driver?: Prisma.DriverUncheckedUpdateOneWithoutUserNestedInput
+  adminProfile?: Prisma.AdminProfileUncheckedUpdateOneWithoutUserNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1101,12 +1238,14 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
 
 export type UserCountOutputType = {
   tasks: number
+  paginas: number
   enrollments: number
   notifications: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tasks?: boolean | UserCountOutputTypeCountTasksArgs
+  paginas?: boolean | UserCountOutputTypeCountPaginasArgs
   enrollments?: boolean | UserCountOutputTypeCountEnrollmentsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
 }
@@ -1126,6 +1265,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPaginasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaginaWhereInput
 }
 
 /**
@@ -1157,6 +1303,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  paginas?: boolean | Prisma.User$paginasArgs<ExtArgs>
   adminProfile?: boolean | Prisma.User$adminProfileArgs<ExtArgs>
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
@@ -1207,6 +1354,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   student?: boolean | Prisma.User$studentArgs<ExtArgs>
   driver?: boolean | Prisma.User$driverArgs<ExtArgs>
+  paginas?: boolean | Prisma.User$paginasArgs<ExtArgs>
   adminProfile?: boolean | Prisma.User$adminProfileArgs<ExtArgs>
   enrollments?: boolean | Prisma.User$enrollmentsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
@@ -1221,6 +1369,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     student: Prisma.$StudentPayload<ExtArgs> | null
     driver: Prisma.$DriverPayload<ExtArgs> | null
+    paginas: Prisma.$PaginaPayload<ExtArgs>[]
     adminProfile: Prisma.$AdminProfilePayload<ExtArgs> | null
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
@@ -1633,6 +1782,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   student<T extends Prisma.User$studentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentArgs<ExtArgs>>): Prisma.Prisma__StudentClient<runtime.Types.Result.GetResult<Prisma.$StudentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   driver<T extends Prisma.User$driverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$driverArgs<ExtArgs>>): Prisma.Prisma__DriverClient<runtime.Types.Result.GetResult<Prisma.$DriverPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  paginas<T extends Prisma.User$paginasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$paginasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaginaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminProfile<T extends Prisma.User$adminProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adminProfileArgs<ExtArgs>>): Prisma.Prisma__AdminProfileClient<runtime.Types.Result.GetResult<Prisma.$AdminProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   enrollments<T extends Prisma.User$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2127,6 +2277,30 @@ export type User$driverArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.DriverInclude<ExtArgs> | null
   where?: Prisma.DriverWhereInput
+}
+
+/**
+ * User.paginas
+ */
+export type User$paginasArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Pagina
+   */
+  select?: Prisma.PaginaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Pagina
+   */
+  omit?: Prisma.PaginaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaginaInclude<ExtArgs> | null
+  where?: Prisma.PaginaWhereInput
+  orderBy?: Prisma.PaginaOrderByWithRelationInput | Prisma.PaginaOrderByWithRelationInput[]
+  cursor?: Prisma.PaginaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaginaScalarFieldEnum | Prisma.PaginaScalarFieldEnum[]
 }
 
 /**

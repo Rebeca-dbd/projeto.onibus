@@ -406,7 +406,8 @@ export const ModelName = {
   Route: 'Route',
   Schedule: 'Schedule',
   Enrollment: 'Enrollment',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  Pagina: 'Pagina'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "student" | "driver" | "adminProfile" | "task" | "bus" | "route" | "schedule" | "enrollment" | "notification"
+    modelProps: "user" | "student" | "driver" | "adminProfile" | "task" | "bus" | "route" | "schedule" | "enrollment" | "notification" | "pagina"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1167,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Pagina: {
+      payload: Prisma.$PaginaPayload<ExtArgs>
+      fields: Prisma.PaginaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PaginaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PaginaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        findFirst: {
+          args: Prisma.PaginaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PaginaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        findMany: {
+          args: Prisma.PaginaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>[]
+        }
+        create: {
+          args: Prisma.PaginaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        createMany: {
+          args: Prisma.PaginaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PaginaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>[]
+        }
+        delete: {
+          args: Prisma.PaginaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        update: {
+          args: Prisma.PaginaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        deleteMany: {
+          args: Prisma.PaginaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PaginaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PaginaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>[]
+        }
+        upsert: {
+          args: Prisma.PaginaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PaginaPayload>
+        }
+        aggregate: {
+          args: Prisma.PaginaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePagina>
+        }
+        groupBy: {
+          args: Prisma.PaginaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaginaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PaginaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PaginaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1311,6 +1386,18 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const PaginaScalarFieldEnum = {
+  id: 'id',
+  titulo: 'titulo',
+  conteudo: 'conteudo',
+  categoriaId: 'categoriaId',
+  autorId: 'autorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PaginaScalarFieldEnum = (typeof PaginaScalarFieldEnum)[keyof typeof PaginaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1594,6 +1681,7 @@ export type GlobalOmitConfig = {
   schedule?: Prisma.ScheduleOmit
   enrollment?: Prisma.EnrollmentOmit
   notification?: Prisma.NotificationOmit
+  pagina?: Prisma.PaginaOmit
 }
 
 /* Types for Logging */

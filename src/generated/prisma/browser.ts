@@ -67,3 +67,8 @@ export type Enrollment = Prisma.EnrollmentModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model Pagina
+ * 
+ */
+export type Pagina = Prisma.PaginaModel

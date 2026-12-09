@@ -28,6 +28,7 @@ model User {
   tasks         Task[]
   student       Student?
   driver        Driver?
+  paginas Pagina[]
   adminProfile  AdminProfile?
   enrollments   Enrollment[]
   notifications Notification[]
@@ -146,4 +147,16 @@ model Notification {
   createdAt DateTime @default(now())
 
   @@map("notifications")
+}
+
+model Pagina {
+  id          String   @id @default(uuid())
+  titulo      String
+  conteudo    String
+  categoriaId String?
+  autorId     String
+  autor       User     @relation(fields: [autorId], references: [id])
+  createdAt   DateTime @default(now())
+
+  @@map("paginas")
 }

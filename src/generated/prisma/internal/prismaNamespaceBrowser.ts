@@ -60,7 +60,8 @@ export const ModelName = {
   Route: 'Route',
   Schedule: 'Schedule',
   Enrollment: 'Enrollment',
-  Notification: 'Notification'
+  Notification: 'Notification',
+  Pagina: 'Pagina'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -185,6 +186,18 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const PaginaScalarFieldEnum = {
+  id: 'id',
+  titulo: 'titulo',
+  conteudo: 'conteudo',
+  categoriaId: 'categoriaId',
+  autorId: 'autorId',
+  createdAt: 'createdAt'
+} as const
+
+export type PaginaScalarFieldEnum = (typeof PaginaScalarFieldEnum)[keyof typeof PaginaScalarFieldEnum]
 
 
 export const SortOrder = {

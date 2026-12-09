@@ -12,6 +12,8 @@
 
 import * as process from 'node:process'
 import * as path from 'node:path'
+import { fileURLToPath } from 'node:url'
+globalThis['__dirname'] = path.dirname(fileURLToPath(import.meta.url))
 
 import * as runtime from "@prisma/client/runtime/client"
 import * as $Enums from "./enums"
@@ -89,3 +91,8 @@ export type Enrollment = Prisma.EnrollmentModel
  * 
  */
 export type Notification = Prisma.NotificationModel
+/**
+ * Model Pagina
+ * 
+ */
+export type Pagina = Prisma.PaginaModel
