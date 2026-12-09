@@ -1,16 +1,13 @@
 import express, { NextFunction, Request, Response } from "express";
 import { ZodError } from "zod";
 import authRoutes from "./routes/auth.routes";
-import taskRoutes from "./routes/task.routes";
 import profileRoutes from "./routes/profile.routes";
-
 
 const app = express();
 
 app.use(express.json());
 
 app.use(authRoutes);
-app.use("/tasks", taskRoutes);
 app.use(profileRoutes);
 
 app.use((erro: any, req: Request, res: Response, next: NextFunction) => {
